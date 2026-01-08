@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank Fraud Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #f5f6fa; }
+    .card { border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h2 { font-weight: 600; }
+    .stat-card h6 { font-size: 0.9rem; color: #555; }
+    .stat-card h3 { font-weight: 600; margin-top: 0.5rem; }
+    .btn-primary { background: linear-gradient(90deg, #4e54c8, #8f94fb); border: none; }
+  </style>
+</head>
+<body>
+<div class="container mt-4 mb-5">
+
+  <!-- Dashboard Header -->
+  <h2 class="mb-4 text-center">Bank Fraud Dashboard</h2>
+
+  <!-- Stats Cards -->
+  <div class="row g-3 mb-5 text-center">
+    <div class="col-6 col-md-3">
+      <div class="card p-3 stat-card" style="background-color: #e0f0ff;">
+        <h6>Total Transactions</h6>
+        <h3>{{ total }}</h3>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card p-3 stat-card" style="background-color: #f8d7da;">
+        <h6>Fraudulent</h6>
+        <h3>{{ fraud }}</h3>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card p-3 stat-card" style="background-color: #d4edda;">
+        <h6>Safe Transactions</h6>
+        <h3>{{ safe }}</h3>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card p-3 stat-card" style="background-color: #fff3cd;">
+        <h6>Risk %</h6>
+        <h3>{{ risk }}%</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="card p-3 mb-5">
+    <canvas id="fraudChart" height="100"></canvas>
+  </div>
+
+  <!-- Transaction Form -->
+  <div class="card p-4 mb-5">
+    <h4 class="mb-3">Analyze New Transaction</h4>
+    <form action="/predict" method="post">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <input type="number" name="amount" placeholder="Amount" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <select name="txn_type" class="form-select" required>
+            <option value="0">Transfer</option>
+            <option value="1">Withdrawal</option>
+            <option value="2">Online</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <input type="number" name="hour" placeholder="Transaction Hour (0-23)" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <input type="number" name="location_distance" placeholder="Distance from usual location" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <select name="device_change" class="form-select" required>
+            <option value="0">Same Device</option>
+            <option value="1">New Device</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <input type="number" name="failed_attempts" placeholder="Failed Login Attempts" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <select name="international" class="form-select" required>
+            <option value="0">Domestic</option>
+            <option value="1">International</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <button class="btn btn-primary w-100 mt-3">Analyze Transaction</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+<script>
+const ctx = document.getElementById('fraudChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Safe', 'Fraud'],
+        datasets: [{
+            label: 'Transactions',
+            data: [{{ safe }}, {{ fraud }}],
+            backgroundColor: ['#198754', '#dc3545']
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+</body>
+</html>

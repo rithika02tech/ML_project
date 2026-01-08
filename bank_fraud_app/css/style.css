@@ -1,0 +1,50 @@
+body {
+  background: linear-gradient(120deg, #1c92d2, #f2fcfe);
+  font-family: Arial;
+}
+
+.card {
+  background: white;
+  width: 420px;
+  margin: 40px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2 {
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: gray;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+}
+
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 10px;
+  background: #1c92d2;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.risk span {
+  font-size: 24px;
+  font-weight: bold;
+}
